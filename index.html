@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucy ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(-45deg, #f8e1e7, #ffe6f0, #ffffff, #f9d5e5);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  color: #333;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+@keyframes gradient {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+}
+
+.section {
+  padding: 60px 20px;
+  max-width: 750px;
+  margin: auto;
+  line-height: 1.9;
+  font-size: 1rem;
+}
+
+/* Password Screen */
+#lockScreen {
+  position: fixed;
+  inset: 0;
+  background: #fff0f5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+input {
+  padding: 12px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  margin-top: 15px;
+}
+
+button {
+  padding: 10px 20px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 20px;
+  background: #d63384;
+  color: white;
+  cursor: pointer;
+}
+
+/* Fade-in */
+.fade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1.2s ease;
+}
+
+.fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 18px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen">
+  <h1>This is for Lucy ❤️</h1>
+  <p>Enter the password</p>
+  <input type="password" id="passwordInput">
+  <button onclick="checkPassword()">Enter</button>
+</div>
+
+<div id="mainContent" style="display:none;">
+
+<div class="section">
+  <h1>Lucy ❤️</h1>
+  <p class="fade"><strong>Happy Valentine’s</strong></p>
+
+  <p class="fade"><strong>tbh</strong><br>
+  I loved you before I even understood how deep it was.</p>
+
+  <p class="fade">
+  After the breakup i’d have dreams, fantasies… all about you. i’d reread our chats , my messages, damn i loved this girl deeply and she treated me like my love was nothing. i was hurt i couldn’t cry cause i was strong and i knew if anyone would want they’ll feel my love instantly but i was stubborn i wanted it to be you, i couldn’t just forget you or stop loving you cause my heart was only for you, i loved you deeply and it hurt me. i was always sad. always thinking about you reading our chats sayin how did you fumble my love for you when it was this deep.
+  </p>
+
+  <p class="fade">
+  When we stopped talking, I didn’t leave because I stopped loving you.
+  I left because you didn’t know how to handle me loving you that much.
+  </p>
+
+  <p class="fade">
+  You came back into my life not randomly
+  but because we both felt it.
+  You missed me. I missed you.
+  And some connections don’t fade — they wait.
+  </p>
+
+  <p class="fade">
+  I know sometimes i lowk annoy you that you call me tapped.
+  I’m figuring my life out.
+  I’m carrying pressure you don’t always see.
+  But even on my worst days… when i’m depressed, when you annoy, when you say things that trigger a break up, when you insult me I still choose you.
+  </p>
+
+  <p class="fade">
+  Not because I need you to save me.
+  Not because I’m scared to be alone.
+  But because when I think about peace, loyalty, softness , future —
+  I see you.
+  </p>
+
+  <p class="fade">
+  You once said your love is unconditional.
+  </p>
+
+  <p class="fade">
+  Unconditional love isn’t what you think or say it is.
+  It’s “I choose you even when things get hard, as long as we grow.”
+  </p>
+
+  <p class="fade">
+  I want to grow.
+  With you.
+  </p>
+
+  <p class="fade">
+  i don’t promise not argue.
+  But I promise to communicate.
+  To build.
+  To protect what we have.
+  </p>
+
+  <p class="fade">
+  Ik you don’t feel safe w me or feel comfortable with me.
+  But I want you to know — I feel safe w you. And you already know how comfortable i am w you lol.
+  </p>
+
+  <p class="fade"><strong>Happy Valentine’s Lucy ❤️<br>Always yours.</strong></p>
+</div>
+
+</div>
+
+<script>
+function checkPassword() {
+  const password = "always";
+  const input = document.getElementById("passwordInput").value;
+  if(input === password){
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+  } else {
+    alert("Wrong password ❤️");
+  }
+}
+
+const faders = document.querySelectorAll(".fade");
+const appearOptions = { threshold: 0.2 };
+
+const appearOnScroll = new IntersectionObserver(function(entries, observer){
+  entries.forEach(entry => {
+    if(!entry.isIntersecting) return;
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+  });
+}, appearOptions);
+
+faders.forEach(fader => {
+  appearOnScroll.observe(fader);
+});
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 900);
+</script>
+
+</body>
+</html>
